@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SinceBorn - Your Life In Numbers</title>
+<style>
+body { background:#0f0f0f; color:white; font-family:Arial; text-align:center; padding:20px; }
+.card { background:#1e1e1e; border-radius:20px; padding:20px; margin:15px 0; }
+.big { font-size:38px; font-weight:bold; color:#00ff88; }
+.small { color:#aaa; font-size:14px; }
+h1 { color:#00ff88; }
+</style>
+</head>
+<body>
+<h1>SinceBorn</h1>
+<p>You have been alive for:</p>
+<div class="card">
+<div class="small">SECONDS ALIVE - LIVE</div>
+<div class="big" id="seconds">0</div>
+<div class="small" id="mins">0</div>
+</div>
+<div class="card">
+<h3>Your Life in 3 Parts</h3>
+<p>😴 Slept: <b id="sleep">0</b></p>
+<p>💪 Work / School: <b id="work">0</b></p>
+<p>🔥 Actually Lived: <b id="lived">0</b></p>
+</div>
+<div class="card">
+<h3>Your Body</h3>
+<p>❤️ Heartbeats: <b id="heart">0</b></p>
+<p>🌬️ Breaths: <b id="breath">0</b></p>
+</div>
+<script>
+let birth = new Date("2002-11-20T12:00:00");
+function tick(){
+  let now = new Date();
+  let diff = (now - birth) / 1000;
+  let days = Math.floor(diff / 86400);
+  let hours = Math.floor(diff / 3600);
+  let mins = Math.floor(diff / 60);
+  document.getElementById("seconds").innerText = Math.floor(diff).toLocaleString();
+  document.getElementById("mins").innerText = mins.toLocaleString() + " minutes | " + hours.toLocaleString() + " hours | " + days.toLocaleString() + " days";
+  document.getElementById("heart").innerText = Math.floor(mins * 72).toLocaleString();
+  document.getElementById("breath").innerText = Math.floor(mins * 16).toLocaleString();
+  let sleepY = (days/3/365.25).toFixed(1);
+  document.getElementById("sleep").innerText = sleepY + " years";
+  document.getElementById("work").innerText = sleepY + " years";
+  document.getElementById("lived").innerText = sleepY + " years";
+}
+setInterval(tick, 1000);
+tick();
+</script>
+</body>
+</html>
