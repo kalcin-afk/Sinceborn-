@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinceborn - How Long Have You Been Alive?</title>
+<style>
+body{background:#000;color:#fff;font-family:Arial;text-align:center;padding:20px}
+h1{font-size:42px;margin:5px}
+.sub{color:#aaa}
+.box{background:#111;border:1px solid #222;border-radius:16px;padding:16px;margin:14px auto;max-width:420px}
+.big{font-size:34px;font-weight:900;color:#FFD700}
+.label{color:#aaa;font-size:13px;letter-spacing:2px}
+input{padding:12px;border-radius:10px;border:0;font-size:18px;width:80%;margin:10px}
+button{background:#FFD700;border:0;padding:12px 22px;border-radius:999px;font-weight:900;font-size:16px}
+</style>
+</head>
+<body>
+<h1>SINCEBORN</h1>
+<p class="sub">How long have you been alive?</p>
+
+<p>When were you born?</p>
+<input type="date" id="dob" value="2002-11-20">
+<br><button onclick="update()">See My Numbers</button>
+<p id="bornText" class="sub"></p>
+
+<div class="box"><div class="label">SECONDS ALIVE</div><div class="big" id="secs">0</div></div>
+<div class="box"><div class="label">DAYS ALIVE</div><div class="big" id="days">0</div></div>
+<div class="box"><div class="label">HEARTBEATS</div><div class="big" id="beats">0</div></div>
+<div class="box"><div class="label">BREATHS</div><div class="big" id="breaths">0</div></div>
+<div class="box"><div class="label">YEARS</div><div class="big" id="years">0</div></div>
+
+<p class="sub">Share this link - your friends can enter their own birthday!</p>
+
+<script>
+let birth = new Date("2002-11-20T00:00:00");
+function update(){
+  let v = document.getElementById("dob").value;
+  if(!v) return;
+  birth = new Date(v+"T00:00:00");
+  let d = birth;
+  let opts = {day:'numeric', month:'long', year:'numeric'};
+  document.getElementById("bornText").innerText = d.toLocaleDateString('en-GB', opts) + " was a " + d.toLocaleDateString('en-GB',{weekday:'long'});
+  tick();
+}
+function tick(){
+  let now = new Date();
+  let secs = Math.floor((now - birth)/1000);
+  document.getElementById("secs").innerText = secs.toLocaleString();
+  document.getElementById("days").innerText = Math.floor(secs/86400).toLocaleString();
+  document.getElementById("beats").innerText = Math.floor(secs*1.2).toLocaleString();
+  document.getElementById("breaths").innerText = Math.floor(secs*0.266).toLocaleString();
+  document.getElementById("years").innerText = (secs/(365.25*86400)).toFixed(2);
+}
+update();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
